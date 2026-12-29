@@ -147,6 +147,7 @@ extension Math.Statistics {
       let highestFrequency = grouped.lazy.map { $0.value.count }.max() ?? 0
       return grouped.filter { _, v in v.count == highestFrequency }
         .map { k, _ in k }
+        .sorted()
     }
 
     mutating func run() {

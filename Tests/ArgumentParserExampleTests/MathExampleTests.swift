@@ -143,6 +143,12 @@ import Testing
       command: "math help stats quantiles", expected: helpText)
   }
 
+  @Test func math_MultipleModes() throws {
+    try requireExecuteCommand(
+      command: "math stats average --kind mode 10 3 2 1 3 10 2",
+      expected: "2.0 3.0 10.0\n")
+  }
+
   @Test func math_CustomValidation() throws {
     try requireExecuteCommand(
       command: "math stats average --kind mode",
