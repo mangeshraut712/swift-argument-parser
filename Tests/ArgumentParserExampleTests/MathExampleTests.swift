@@ -21,6 +21,12 @@ import Testing
     Platform.Environment[.columns] = nil
   }
 
+  @Test func math_MedianLargeValues() throws {
+    try requireExecuteCommand(
+      command: "math stats average --kind median 1e308 1e308",
+      expected: "1e+308\n")
+  }
+
   @Test func math_Simple() throws {
     try requireExecuteCommand(command: "math 1 2 3 4 5", expected: "15\n")
     try requireExecuteCommand(

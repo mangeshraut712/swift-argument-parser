@@ -132,7 +132,11 @@ extension Math.Statistics {
       let sorted = values.sorted()
       let mid = sorted.count / 2
       if sorted.count.isMultiple(of: 2) {
-        return (sorted[mid - 1] + sorted[mid]) / 2
+        let lower = sorted[mid - 1]
+        let upper = sorted[mid]
+        let sum = lower + upper
+        // Halve first only on overflow to avoid losing subnormal values.
+        return sum.isInfinite ? lower / 2 + upper / 2 : sum / 2
       } else {
         return sorted[mid]
       }
